@@ -14,6 +14,7 @@ const caption = document.getElementById("plot-caption");
 const error = document.getElementById("load-error");
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
+const playButton = document.getElementById("play");
 
 // Valid time = initialization time + forecast hour, written like "12 UTC 26 Jan 2026"
 function validTimeText(hour) {
@@ -45,13 +46,77 @@ function updateFrame(index) {
   next.disabled = position === hours.length - 1;
 }
 
+// ---- Playback: step forward about once per second; any other control pauses it ----
+let timer = null;
+
+function stopPlaying() {
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+  playButton.textContent = "▶ Play";
+  playButton.setAttribute("aria-pressed", "false");
+}
+
+function startPlaying() {
+  // Starting from the last hour restarts from f000
+  if (Number(slider.value) === hours.length - 1) {
+    updateFrame(0);
+  }
+  playButton.textContent = "⏸ Pause";
+  playButton.setAttribute("aria-pressed", "true");
+  timer = setInterval(() => {
+    const position = Number(slider.value);
+    if (position >= hours.length - 1) {
+      stopPlaying();                       // stop at f240 instead of looping forever
+    } else {
+      updateFrame(position + 1);
+    }
+  }, 1000);
+}
+
+playButton.addEventListener("click", () => {
+  if (timer === null) {
+    startPlaying();
+  } else {
+    stopPlaying();
+  }
+});
+
 slider.max = String(hours.length - 1);
-slider.addEventListener("input", () => updateFrame(slider.value));
-prev.addEventListener("click", () => updateFrame(Number(slider.value) - 1));
-next.addEventListener("click", () => updateFrame(Number(slider.value) + 1));
+slider.addEventListener("input", () => { stopPlaying(); updateFrame(slider.value); });
+prev.addEventListener("click", () => { stopPlaying(); updateFrame(Number(slider.value) - 1); });
+next.addEventListener("click", () => { stopPlaying(); updateFrame(Number(slider.value) + 1); });
 image.addEventListener("error", () => {
   error.textContent = `The map for this hour could not be loaded (${image.getAttribute("src")}). ` +
     `Check that the file exists in the website's images folder.`;
   error.hidden = false;
 });
 updateFrame(0);
+
+// ---- "What's driving the index": index + four inputs for six storm hours ----
+const driverSelect = document.getElementById("driver-select");
+const driverImage = document.getElementById("driver-plot");
+const driverCaption = document.getElementById("driver-caption");
+const driverError = document.getElementById("driver-error");
+
+function updateDriver() {
+  const hour = Number(driverSelect.value);
+  const code = `F${String(hour).padStart(3, "0")}`;
+  const valid = validTimeText(hour);
+  driverError.hidden = true;
+  driverImage.src = `images/wwii_inputs_${code}.png`;
+  document.getElementById("driver-link").href = `images/wwii_inputs_${code}.png`;
+  driverImage.alt = `Five-panel figure for forecast hour ${code.toLowerCase()}, valid ${valid}: ` +
+    `the Winter Weather Impact Index, new 6-hour snowfall, freezing rain, 2-meter temperature, and 10-meter wind speed ` +
+    `over the Ohio Valley and northeastern United States.`;
+  driverCaption.textContent = `${code.toLowerCase()}, valid ${valid}. Panels, left to right: WWII, new 6-hour snow (inches), ` +
+    `freezing rain (pink = occurring), 2-m temperature (°F; dashed line = 32 °F), 10-m wind speed (kt).`;
+}
+
+driverSelect.addEventListener("change", updateDriver);
+driverImage.addEventListener("error", () => {
+  driverError.textContent = `This figure could not be loaded (${driverImage.getAttribute("src")}).`;
+  driverError.hidden = false;
+});
+updateDriver();
