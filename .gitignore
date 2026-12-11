@@ -1,0 +1,13 @@
+# Model data: too large for GitHub. Re-create it with Herbie (see README).
+data/
+*.nc
+*.grib2
+grib_cache/
+
+# Jupyter / Python clutter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Computer system files
+.DS_Store
