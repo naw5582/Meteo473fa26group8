@@ -5,11 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Winter Weather Impact Index (WWII) · METEO 473 Group 8</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Additions for comparison panels, tables, and playback (course stylesheet is in styles.css) */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .pair figure, .trio figure { margin: 0; background: white; border: 1px solid #b6cdd7; border-radius: .7rem; padding: .7rem; }
+    .pair img, .trio img, .drivers img { display: block; width: 100%; height: auto; }
+    .pair figcaption, .trio figcaption { font-size: .9rem; margin-top: .5rem; }
+    .playback { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+    .drivers { background: white; border: 1px solid #b6cdd7; border-radius: .7rem; padding: 1.3rem; }
+    .drivers select { font-size: 1rem; padding: .4rem; min-height: 44px; }
+    .drivers select:focus-visible { outline: 3px solid #d86815; outline-offset: 3px; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; background: white; }
+    th, td { border: 1px solid #b6cdd7; padding: .5rem .6rem; text-align: left; }
+    th { background: #e3eef2; }
+    .table-wrap { overflow-x: auto; }
+    nav { flex-wrap: wrap; row-gap: .4rem; }
+    @media (max-width: 750px) { .pair, .trio { grid-template-columns: 1fr; } table { font-size: .85rem; } th, td { padding: .4rem; } }
+  </style>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header><div class="wrap"><strong>METEO 473 · GROUP 8</strong><nav aria-label="Site navigation"><a href="#results">Results</a><a href="#methods">Methods</a><a href="#about">About</a></nav></div></header>
+  <header><div class="wrap"><strong>METEO 473 · GROUP 8</strong><nav aria-label="Site navigation"><a href="#results">Results</a><a href="#observed">Observed</a><a href="#drivers">Drivers</a><a href="#cases">Cases</a><a href="#methods">Methods</a><a href="#about">About</a></nav></div></header>
   <main class="wrap" id="main">
     <section>
       <p class="note">GFS FORECAST · 24–26 JANUARY 2026 WINTER STORM</p>
@@ -20,13 +38,15 @@
     </section>
 
     <section id="results" aria-labelledby="results-title"><h2 id="results-title">Index maps for every forecast hour</h2>
-      <p>Use the slider, the Previous/Next buttons, or the arrow keys (after selecting the slider) to step through all 41 forecast hours from f000 to f240.</p>
+      <p>Use the slider, the Previous/Next buttons, the arrow keys (after selecting the slider), or the Play button to step through all 41 forecast hours from f000 to f240.</p>
       <div class="viewer"><h3 id="hour-label" aria-live="polite">Forecast hour f000</h3>
         <figure><img id="plot" src="images/threat_000.png" alt="Map of the Winter Weather Impact Index over the Ohio Valley and northeastern United States, GFS forecast hour f000."><figcaption id="plot-caption">GFS 0.25°, initialized 00 UTC 25 Jan 2026.</figcaption></figure>
         <p class="error" id="load-error" role="alert" hidden>The image is missing. Check its filename and location.</p>
         <div class="controls"><button id="prev" type="button">Previous</button>
           <div><label for="lead-slider">Forecast hour (f000–f240)</label><input id="lead-slider" type="range" min="0" max="40" value="0" step="1"></div>
           <button id="next" type="button">Next</button></div>
+        <div class="playback"><button id="play" type="button" aria-pressed="false">▶ Play</button>
+          <span id="play-status">Plays through all forecast hours (about 1 frame per second) and stops at f240. Any other control pauses it.</span></div>
       </div>
       <h3>How to read the map</h3>
       <ul>
@@ -37,7 +57,68 @@
         <li><strong>Extreme (76–100, dark red):</strong> heavy snow or ice combined with strong wind and severe cold (near-blizzard).</li>
       </ul>
       <h3>What this storm shows</h3>
-    <p>During the storm (about f006–f036, 06 UTC 25 Jan to 12 UTC 26 Jan), high and extreme index values move from southern Ohio, Kentucky, and West Virginia across Pennsylvania into New Jersey, New York City, and southern New England. Observed 24-hour snowfall from the NOAA/NWS National Operational Hydrologic Remote Sensing Center (NOHRSC), ending 12 UTC 26 Jan 2026 and covering the same f012–f036 window, shows 6–12 inches across most of Pennsylvania and New York and 12–24 inches around New York City and southern New England. The index agrees well there: by f024 (valid 00 UTC 26 Jan), extreme values cover New York City, Long Island, northern New Jersey, and southern New England, with high values across Pennsylvania and southern New York. There are two notable disagreements. First, northeastern Ohio received 6–12 inches but stays mostly moderate in the index, a likely under-forecast; narrow lake-enhanced snow bands smaller than the model grid may be one reason. Second, the index shows extreme values over Kentucky, southern Ohio, West Virginia, and Virginia, where observed snowfall was mostly under 2–6 inches. Because the index also counts freezing rain, which a snowfall map cannot show, these areas may reflect icing rather than a false alarm, and ice reports would be needed to confirm. After the snow ends, lower but widespread scores remain because of the arctic cold and wind behind the storm.</p>
+      <p>During the storm (about f006–f036, 06 UTC 25 Jan to 12 UTC 26 Jan), high and extreme index values move from southern Ohio, Kentucky, and West Virginia across Pennsylvania into New Jersey, New York City, and southern New England. By f024 (valid 00 UTC 26 Jan), extreme values cover New York City, Long Island, northern New Jersey, and southern New England, with high values across Pennsylvania and southern New York. After the snow ends, lower but widespread scores remain because of the arctic cold and wind behind the storm. The next section compares the index with what was actually observed.</p>
+    </section>
+
+    <section id="observed" aria-labelledby="observed-title"><h2 id="observed-title">Index vs. observed snowfall</h2>
+      <p>To compare fairly, the left map shows the <strong>highest index value at each location during f012–f036</strong>, exactly the same 24 hours as the observed snowfall map on the right (12 UTC 25 Jan to 12 UTC 26 Jan 2026). Select either map to open it full size.</p>
+      <div class="pair">
+        <figure><a href="images/primary_peak_f012-f036.png" title="Open full-size image"><img src="images/primary_peak_f012-f036.png" alt="Map of the highest Winter Weather Impact Index from f012 to f036. Extreme values cover Pennsylvania, New Jersey, New York City, southern New England, and a band from southern Indiana and Kentucky through southern Ohio, West Virginia, and Virginia. Northern Ohio, northwestern Pennsylvania, and northern New York are mostly moderate to high."></a>
+          <figcaption><strong>Forecast:</strong> peak WWII, f012–f036 (GFS, initialized 00 UTC 25 Jan 2026).</figcaption></figure>
+        <figure><a href="images/nohrsc_24h_ending_2026012612Z.png" title="Open full-size image"><img src="images/nohrsc_24h_ending_2026012612Z.png" alt="NOHRSC observed 24-hour snowfall ending 12 UTC 26 January 2026. The heaviest snow, 12 to 24 inches, fell around New York City and southern New England; 6 to 12 inches fell across most of Pennsylvania, New York, and northeastern Ohio; 2 to 6 inches across Indiana and western Ohio; and under 2 inches across Kentucky, Tennessee, and southern West Virginia."></a>
+          <figcaption><strong>Observed:</strong> NOAA/NWS NOHRSC 24-hour snowfall ending 12 UTC 26 Jan 2026 (image via Penn State Meteorology).</figcaption></figure>
+      </div>
+      <ul>
+        <li><strong>Agreement:</strong> Pennsylvania, New Jersey, New York City, and southern New England are extreme in the index, where 6–24 inches of snow fell. The index put its greatest impacts where the heaviest snow actually fell.</li>
+        <li><strong>Possible false alarm or icing:</strong> southern Indiana, Kentucky, southern Ohio, West Virginia, and Virginia are also extreme, but observed snowfall there was mostly under 2–6 inches. The index also counts freezing rain, which a snowfall map cannot show, so some of these areas may have had ice instead of snow. Ice reports would be needed to tell an icing event from a true false alarm.</li>
+        <li><strong>Missed threat (under-forecast):</strong> northeastern Ohio, northwestern Pennsylvania, and northern New York received 6–12 inches but are only moderate to high in the index. Narrow lake-enhanced snow bands and the fixed 10:1 snow ratio (cold, fluffy snow piles up deeper than 10:1) are likely reasons.</li>
+      </ul>
+    </section>
+
+    <section id="drivers" aria-labelledby="drivers-title"><h2 id="drivers-title">What's driving the index</h2>
+      <p>Each panel shows the index next to its four inputs at one forecast hour, so you can see <em>why</em> an area scores high: heavy new snow, freezing rain, cold, wind, or a combination. Select the figure to open it full size.</p>
+      <div class="drivers">
+        <label for="driver-select"><strong>Choose a forecast hour:</strong></label>
+        <select id="driver-select">
+          <option value="6">f006</option>
+          <option value="12">f012</option>
+          <option value="18">f018</option>
+          <option value="24" selected>f024</option>
+          <option value="36">f036</option>
+          <option value="48">f048</option>
+        </select>
+        <figure><a id="driver-link" href="images/wwii_inputs_F024.png" title="Open full-size figure"><img id="driver-plot" src="images/wwii_inputs_F024.png" alt="Five-panel figure for forecast hour f024."></a><figcaption id="driver-caption">Panels, left to right: WWII, new 6-hour snow, freezing rain, 2-m temperature (dashed line = 32 °F), 10-m wind speed.</figcaption></figure>
+        <p class="error" id="driver-error" role="alert" hidden>This figure could not be loaded.</p>
+      </div>
+    </section>
+
+    <section id="cases" aria-labelledby="cases-title"><h2 id="cases-title">Testing the index on three contrasting cases</h2>
+      <p>To check that the index behaves logically, the same formula was applied to two other archived GFS runs. Each map shows the <strong>highest index value during the first 72 hours</strong> of that forecast. Select a map to open it full size.</p>
+      <div class="trio">
+        <figure><a href="images/case_low_peak_f000-f072.png" title="Open full-size image"><img src="images/case_low_peak_f000-f072.png" alt="Low-impact case, GFS initialized 00 UTC 7 Feb 2024: almost all of Ohio and Pennsylvania is minor or none, with only small high spots in Ontario and Quebec, one small spot in central Pennsylvania, and one in New Hampshire."></a>
+          <figcaption><strong>Low impact:</strong> early Feb 2024 quiet period (init 00 UTC 7 Feb 2024).</figcaption></figure>
+        <figure><a href="images/case_primary_peak_f000-f072.png" title="Open full-size image"><img src="images/case_primary_peak_f000-f072.png" alt="Primary case, GFS initialized 00 UTC 25 Jan 2026: extreme values across Pennsylvania, New Jersey, New York City, southern New England, and from southern Indiana and Kentucky through West Virginia and Virginia."></a>
+          <figcaption><strong>Primary:</strong> 24–26 Jan 2026 storm (init 00 UTC 25 Jan 2026).</figcaption></figure>
+        <figure><a href="images/case_high_peak_f000-f072.png" title="Open full-size image"><img src="images/case_high_peak_f000-f072.png" alt="High-impact case, GFS initialized 00 UTC 23 Dec 2022: mostly moderate across Ohio, Indiana, Michigan, and western Pennsylvania, with high to extreme spots at the eastern ends of Lake Erie and Lake Ontario and over Ontario and Quebec."></a>
+          <figcaption><strong>High impact:</strong> Dec 2022 Christmas blizzard (init 00 UTC 23 Dec 2022).</figcaption></figure>
+      </div>
+      <div class="table-wrap">
+      <table>
+        <caption>Highest index during the first 72 hours, over Ohio and Pennsylvania (39–42.5°N, 85–75°W)</caption>
+        <thead><tr><th scope="col">Case</th><th scope="col">Max</th><th scope="col">Average</th><th scope="col">% of area High or worse (≥ 50)</th><th scope="col">% of area Extreme (≥ 75)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Low: Feb 2024 quiet period</th><td>65.0</td><td>2.9</td><td>0.3%</td><td>0.0%</td></tr>
+          <tr><th scope="row">Primary: Jan 2026 storm</th><td>100.0</td><td>67.6</td><td>76.4%</td><td>43.4%</td></tr>
+          <tr><th scope="row">High: Dec 2022 blizzard</th><td>88.9</td><td>33.7</td><td>10.2%</td><td>0.3%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li><strong>Low case: behaves as expected.</strong> The first half of February 2024 was record dry at Pittsburgh with almost no snow, and the index is minor or none almost everywhere (average 2.9). The only high value in Ohio/Pennsylvania is one small spot in central Pennsylvania, most likely a brief model snow or freezing-rain signal at a single time: a small possible false alarm.</li>
+        <li><strong>Primary case: high, as expected.</strong> Three-quarters of Ohio and Pennsylvania reach High or worse, consistent with the widespread 6–12+ inches observed.</li>
+        <li><strong>Blizzard: a missed threat in Ohio and Pennsylvania.</strong> The index does find the lake-effect snowbelts: its highest values sit at the eastern ends of Lake Erie and Lake Ontario, where the heaviest snow fell (Buffalo, NY received over 4 feet). But most of Ohio and Pennsylvania is only moderate, even though an arctic front caused a flash freeze, 40–60 mph gusts, and whiteouts there. Snow totals in that area were modest, and the index gives 65% of its weight to falling precipitation, so cold and wind alone cannot push it into the high categories.</li>
+      </ul>
+      <p><strong>What we would change:</strong> add wind <em>gusts</em> instead of only sustained wind; add a "flash freeze" term for wet roads followed by a rapid temperature drop below freezing; and use a temperature-dependent snow-to-liquid ratio instead of a fixed 10:1. Each targets a weakness this comparison exposed.</p>
     </section>
 
     <section id="methods" aria-labelledby="methods-title"><h2 id="methods-title">Methods and interpretation</h2>
@@ -53,20 +134,21 @@
       <p><strong>P</strong> = the larger of the snow and freezing-rain contributions (precipitation hazard)<br>
          <strong>C</strong> = 0.5 × temperature contribution + 0.5 × wind contribution (cold/wind amplifier)<br>
          <strong>WWII</strong> = 100 × min(1, 0.65 P + 0.35 C + 0.3 P × C)</p>
-      <p>Precipitation carries the most weight because falling snow and ice are what actually close schools and roads. Snow and freezing rain share that weight through the larger of the two, so a pure ice storm scores as seriously as a heavy snowstorm. The last term adds extra points only when heavy precipitation and strong cold/wind happen together, as in blizzards and flash freezes.</p>
+      <p>Precipitation carries the most weight because falling snow and ice are what actually close schools and roads. Snow and freezing rain share that weight through the larger of the two, so a pure ice storm scores as seriously as a heavy snowstorm. The last term adds extra points only when heavy precipitation and strong cold/wind happen together.</p>
       <h3>Limitations: what not to infer</h3>
       <ul>
         <li>The index is a decision aid, not a closure order. Local road conditions, pre-treatment, plow capacity, and timing (a 7 AM peak matters more than 2 PM) are not included.</li>
         <li>Snow amounts assume a fixed 10:1 snow-to-liquid ratio, so very cold, fluffy snow may be underestimated and wet snow near 32 °F overestimated.</li>
         <li>Freezing rain is a yes/no snapshot every 6 hours; the index does not know how much ice builds up and can miss short events or produce false alarms along the rain/snow line.</li>
+        <li>Wind-driven hazards with little new snow (flash freezes, ground blizzards) are underweighted, as the December 2022 case shows.</li>
         <li>Lake-effect bands narrower than the 0.25° model grid (about 25 km) may be missed.</li>
         <li>Like any model output, the forecast becomes less reliable at longer lead times, especially after about 5 days.</li>
       </ul>
     </section>
 
     <section id="about" aria-labelledby="about-title"><h2 id="about-title">About</h2>
-      <p>This project was built for METEO 473 at Penn State by Group 8: <strong>Nolan Wallace</strong> and <strong>Cheyanne Williams</strong>. The index was designed in Milestone 2, tested on this storm and on contrasting high-impact (December 2022 blizzard) and low-impact (early February 2024) cases, and published here in Milestone 3. Individual contributions and AI-use disclosure are documented in the project's GitHub repository.</p>
-      <p><strong>Data and attribution:</strong> GFS 0.25° forecast data from NOAA/NCEP, accessed through the NOAA Open Data Dissemination archive on AWS with the Herbie Python package. Maps made with Python (xarray, NumPy, Matplotlib, Cartopy). Observed snowfall: NOAA/NWS NOHRSC.</p>
+      <p>This project was built for METEO 473 at Penn State by Group 8: <strong>Nolan Wallace</strong> and <strong>Cheyanne Williams</strong>. The index was designed in Milestone 2, tested on this storm and on contrasting high-impact (December 2022 blizzard) and low-impact (early February 2024) cases, and published here in Milestone 3. Code, reproduction steps, individual contributions, and AI-use disclosure are in the project's <a href="https://github.com/naw5582/Meteo473fa26group8">GitHub repository</a>.</p>
+      <p><strong>Data and attribution:</strong> GFS 0.25° forecast data from NOAA/NCEP, accessed through the NOAA Open Data Dissemination archive on AWS with the Herbie Python package. Maps made with Python (xarray, NumPy, Matplotlib, Cartopy). Observed snowfall: NOAA/NWS National Operational Hydrologic Remote Sensing Center (NOHRSC), image via the Penn State Department of Meteorology and Atmospheric Science. December 2022 storm details: NWS Cleveland event summary.</p>
     </section>
   </main>
   <footer><div class="wrap">METEO 473 class project · Archived forecast for 24–26 Jan 2026 · Not an operational weather product.</div></footer>
