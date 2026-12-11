@@ -1,6 +1,7 @@
 # Winter Weather Impact Index (WWII) — Meteo 473, Group 8
 
 **Live website:** https://www.meteo.psu.edu/meteo473/fa26/group8/
+
 **Repository:** https://github.com/naw5582/Meteo473fa26group8
 
 ## Team
