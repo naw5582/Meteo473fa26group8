@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Weather Impact Index (WWII) · METEO 473 Group 8</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header><div class="wrap"><strong>METEO 473 · GROUP 8</strong><nav aria-label="Site navigation"><a href="#results">Results</a><a href="#methods">Methods</a><a href="#about">About</a></nav></div></header>
+  <main class="wrap" id="main">
+    <section>
+      <p class="note">GFS FORECAST · 24–26 JANUARY 2026 WINTER STORM</p>
+      <h1>Winter Weather Impact Index (WWII)</h1>
+      <p>The Winter Weather Impact Index turns four forecast weather fields into one score from <strong>0 (no winter impact)</strong> to <strong>100 (every hazard at its worst at once)</strong>. It is designed for <strong>school district administrators, local emergency managers, and municipal public-works crews</strong> who must decide on school delays or closures and when to send out salt trucks and plows, often before dawn.</p>
+      <p>Snowfall forecasts say how much snow will fall; this index estimates how <em>disruptive</em> conditions will be by combining the snowfall rate, freezing rain, temperature, and wind.</p>
+      <p class="warning"><strong>Archived case, not a live forecast:</strong> these maps come from the GFS model run initialized at 00 UTC 25 January 2026. They are a class project for studying one past storm and are not an operational weather product.</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title"><h2 id="results-title">Index maps for every forecast hour</h2>
+      <p>Use the slider, the Previous/Next buttons, or the arrow keys (after selecting the slider) to step through all 41 forecast hours from f000 to f240.</p>
+      <div class="viewer"><h3 id="hour-label" aria-live="polite">Forecast hour f000</h3>
+        <figure><img id="plot" src="images/threat_000.png" alt="Map of the Winter Weather Impact Index over the Ohio Valley and northeastern United States, GFS forecast hour f000."><figcaption id="plot-caption">GFS 0.25°, initialized 00 UTC 25 Jan 2026.</figcaption></figure>
+        <p class="error" id="load-error" role="alert" hidden>The image is missing. Check its filename and location.</p>
+        <div class="controls"><button id="prev" type="button">Previous</button>
+          <div><label for="lead-slider">Forecast hour (f000–f240)</label><input id="lead-slider" type="range" min="0" max="40" value="0" step="1"></div>
+          <button id="next" type="button">Next</button></div>
+      </div>
+      <h3>How to read the map</h3>
+      <ul>
+        <li><strong>None (0, white):</strong> no winter impact; normal operations.</li>
+        <li><strong>Minor (1–25, light blue):</strong> flurries, light snow, or cold without precipitation; routine treatment only.</li>
+        <li><strong>Moderate (26–50, tan):</strong> steady snow or bitter cold and wind; delays possible, crews on standby.</li>
+        <li><strong>High (51–75, orange):</strong> heavy snow rates or freezing rain; closures likely, travel dangerous.</li>
+        <li><strong>Extreme (76–100, dark red):</strong> heavy snow or ice combined with strong wind and severe cold (near-blizzard).</li>
+      </ul>
+      <h3>What this storm shows</h3>
+    <p>During the storm (about f006–f036, 06 UTC 25 Jan to 12 UTC 26 Jan), high and extreme index values move from southern Ohio, Kentucky, and West Virginia across Pennsylvania into New Jersey, New York City, and southern New England. Observed 24-hour snowfall from the NOAA/NWS National Operational Hydrologic Remote Sensing Center (NOHRSC), ending 12 UTC 26 Jan 2026 and covering the same f012–f036 window, shows 6–12 inches across most of Pennsylvania and New York and 12–24 inches around New York City and southern New England. The index agrees well there: by f024 (valid 00 UTC 26 Jan), extreme values cover New York City, Long Island, northern New Jersey, and southern New England, with high values across Pennsylvania and southern New York. There are two notable disagreements. First, northeastern Ohio received 6–12 inches but stays mostly moderate in the index, a likely under-forecast; narrow lake-enhanced snow bands smaller than the model grid may be one reason. Second, the index shows extreme values over Kentucky, southern Ohio, West Virginia, and Virginia, where observed snowfall was mostly under 2–6 inches. Because the index also counts freezing rain, which a snowfall map cannot show, these areas may reflect icing rather than a false alarm, and ice reports would be needed to confirm. After the snow ends, lower but widespread scores remain because of the arctic cold and wind behind the storm.</p>
+    </section>
+
+    <section id="methods" aria-labelledby="methods-title"><h2 id="methods-title">Methods and interpretation</h2>
+      <h3>Inputs (GFS 0.25° forecast fields)</h3>
+      <ul>
+        <li><strong>New snow over 6 hours</strong> (inches, from the change in snow water equivalent, 10:1 ratio): no impact below 0.6 in, full impact at 6 in or more (about 1 in/hr, faster than plows can keep up).</li>
+        <li><strong>Freezing rain</strong> (yes/no): full impact wherever it is occurring, because even a thin glaze makes roads and power lines dangerous.</li>
+        <li><strong>2-m temperature</strong> (°F): no impact above 32 °F, full impact at 15 °F or colder, when road salt stops working well and people waiting outside face cold stress.</li>
+        <li><strong>10-m wind speed</strong> (knots): no impact below 10 kt, full impact at 35 kt or more (blowing and drifting snow); only counted when it is below freezing.</li>
+      </ul>
+      <h3>Formula</h3>
+      <p>Each input is first converted to a 0–1 contribution using the thresholds above, so values with different units are never added directly. Then:</p>
+      <p><strong>P</strong> = the larger of the snow and freezing-rain contributions (precipitation hazard)<br>
+         <strong>C</strong> = 0.5 × temperature contribution + 0.5 × wind contribution (cold/wind amplifier)<br>
+         <strong>WWII</strong> = 100 × min(1, 0.65 P + 0.35 C + 0.3 P × C)</p>
+      <p>Precipitation carries the most weight because falling snow and ice are what actually close schools and roads. Snow and freezing rain share that weight through the larger of the two, so a pure ice storm scores as seriously as a heavy snowstorm. The last term adds extra points only when heavy precipitation and strong cold/wind happen together, as in blizzards and flash freezes.</p>
+      <h3>Limitations: what not to infer</h3>
+      <ul>
+        <li>The index is a decision aid, not a closure order. Local road conditions, pre-treatment, plow capacity, and timing (a 7 AM peak matters more than 2 PM) are not included.</li>
+        <li>Snow amounts assume a fixed 10:1 snow-to-liquid ratio, so very cold, fluffy snow may be underestimated and wet snow near 32 °F overestimated.</li>
+        <li>Freezing rain is a yes/no snapshot every 6 hours; the index does not know how much ice builds up and can miss short events or produce false alarms along the rain/snow line.</li>
+        <li>Lake-effect bands narrower than the 0.25° model grid (about 25 km) may be missed.</li>
+        <li>Like any model output, the forecast becomes less reliable at longer lead times, especially after about 5 days.</li>
+      </ul>
+    </section>
+
+    <section id="about" aria-labelledby="about-title"><h2 id="about-title">About</h2>
+      <p>This project was built for METEO 473 at Penn State by Group 8: <strong>Nolan Wallace</strong> and <strong>Cheyanne Williams</strong>. The index was designed in Milestone 2, tested on this storm and on contrasting high-impact (December 2022 blizzard) and low-impact (early February 2024) cases, and published here in Milestone 3. Individual contributions and AI-use disclosure are documented in the project's GitHub repository.</p>
+      <p><strong>Data and attribution:</strong> GFS 0.25° forecast data from NOAA/NCEP, accessed through the NOAA Open Data Dissemination archive on AWS with the Herbie Python package. Maps made with Python (xarray, NumPy, Matplotlib, Cartopy). Observed snowfall: NOAA/NWS NOHRSC.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">METEO 473 class project · Archived forecast for 24–26 Jan 2026 · Not an operational weather product.</div></footer>
+</body>
+</html>
