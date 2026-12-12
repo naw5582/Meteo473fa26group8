@@ -50,7 +50,22 @@ All maps are **historical** (archived 25 Jan 2026 GFS run), not live forecasts.
 - **High end:** By f024 (valid 00 UTC 26 Jan 2026), extreme values (76–100) cover New York City, Long Island, northern New Jersey, and southern New England, with high values across Pennsylvania and southern New York. Observed NOHRSC 24-hour snowfall ending 12 UTC 26 Jan 2026 shows 12–24 inches around New York City and southern New England and 6–12 inches across most of Pennsylvania and New York, so the index's highest impacts line up with the heaviest observed snow.
 - **Disagreements:** Northeastern Ohio received 6–12 inches but stays mostly moderate in the index (likely under-forecast). Kentucky, southern Ohio, West Virginia, and Virginia show extreme index values where observed snowfall was mostly under 2–6 inches; because the index also counts freezing rain, these areas may reflect icing rather than a false alarm.
 - **Low end:** After the storm (for example f090, valid 18 UTC 28 Jan 2026), the index is minor (1–25) almost everywhere, from lingering cold only, with no new snow or freezing rain.
-- In MS2 the same function was also tested on a contrasting high-impact case (GFS init 00 UTC 23 Dec 2022, Christmas blizzard) and a low-impact case (GFS init 00 UTC 7 Feb 2024, record-dry stretch in Ohio/Pennsylvania); see `notebooks/`.
+- **Index vs. observed:** the website shows the peak index over f012–f036 side by side with the NOHRSC 24-hour snowfall for the same window (`website/images/primary_peak_f012-f036.png`, `website/images/nohrsc_24h_ending_2026012612Z.png`).
+
+### Three contrasting cases
+
+The same function was applied to two other archived GFS runs. Highest WWII during the first 72 hours, over Ohio + Pennsylvania (39–42.5°N, 85–75°W), from `scripts/extra_maps.py`:
+
+| Case | GFS init | Max | Average | % area ≥ 50 (High+) | % area ≥ 75 (Extreme) |
+|---|---|---|---|---|---|
+| Low: early Feb 2024 quiet period | 00 UTC 7 Feb 2024 | 65.0 | 2.9 | 0.3% | 0.0% |
+| Primary: 24–26 Jan 2026 storm | 00 UTC 25 Jan 2026 | 100.0 | 67.6 | 76.4% | 43.4% |
+| High: Dec 2022 Christmas blizzard | 00 UTC 23 Dec 2022 | 88.9 | 33.7 | 10.2% | 0.3% |
+
+- **Low case behaves as expected:** minor or none almost everywhere (one small high spot in central Pennsylvania, a likely brief model signal and possible small false alarm).
+- **Primary case is high, as expected:** three-quarters of Ohio/Pennsylvania reach High or worse, consistent with the 6–12+ inches observed.
+- **Blizzard is a missed threat in Ohio/Pennsylvania:** the index finds the lake-effect snowbelts (highest values at the eastern ends of Lakes Erie and Ontario, where Buffalo received over 4 feet), but most of Ohio/Pennsylvania is only moderate despite a flash freeze, 40–60 mph gusts, and whiteouts. Snow totals there were modest, and the index gives 65% of its weight to falling precipitation.
+- **Planned improvements:** use wind gusts, add a flash-freeze term (wet roads followed by a rapid drop below freezing), and use a temperature-dependent snow-to-liquid ratio.
 
 ## How to reproduce
 
@@ -87,14 +102,20 @@ All maps are **historical** (archived 25 Jan 2026 GFS run), not live forecasts.
    python scripts/threat_index.py
    ```
    Run from the project folder (or copy the script there). It saves `website/images/threat_000.png` … `threat_240.png` (41 files).
-4. **View the site:** open `website/index.html` in a browser, or place the `website/` folder in a web directory. `script.js` maps slider position → forecast hour → filename (position 3 → f018 → `threat_018.png`).
+4. **Make the comparison maps** (optional; needs the two contrast cases saved as `data/high_event_2022122300.nc` and `data/low_event_2024020700.nc`, downloaded the same way with `RUN = "2022-12-23 00:00"` and `"2024-02-07 00:00"`):
+
+   ```bash
+   python scripts/extra_maps.py
+   ```
+   Saves the three case maps and `primary_peak_f012-f036.png` to `website/images/` and prints the Ohio/Pennsylvania summary table.
+5. **View the site:** open `website/index.html` in a browser, or place the `website/` folder in a web directory. `script.js` maps slider position → forecast hour → filename (position 3 → f018 → `threat_018.png`).
 
 ## Repository organization
 
 | Path | Purpose |
 |---|---|
-| `website/` | `index.html`, `styles.css`, `script.js`, and the 41 forecast-hour maps in `images/` |
-| `scripts/` | `threat_index.py`: index function and map-generation script |
+| `website/` | `index.html`, `styles.css`, `script.js`; `images/` holds the 41 forecast-hour maps, comparison maps, NOHRSC observed snowfall, and the six index-plus-inputs panels |
+| `scripts/` | `threat_index.py`: index function and the 41 forecast-hour maps; `extra_maps.py`: three-case comparison and index-vs-observed maps |
 | `notebooks/` | MS1 and MS2 notebooks (data acquisition, index development, testing) |
 | `docs/` | `ACCESSIBILITY_TESTING.md` (website tests) and `AI_DISCLOSURE_AND_CONTRIBUTIONS.md` |
 | `data/` | Local model files only; ignored by GitHub (see `.gitignore`) |
@@ -106,7 +127,7 @@ All maps are **historical** (archived 25 Jan 2026 GFS run), not live forecasts.
 
 ## Data and attribution
 
-GFS forecast data: NOAA/NCEP, via the NOAA Open Data Dissemination program on AWS, accessed with [Herbie](https://herbie.readthedocs.io/). Observed snowfall: NOAA/NWS National Operational Hydrologic Remote Sensing Center (NOHRSC). Website structure adapted from the Meteo 473 MS3 classroom starter.
+GFS forecast data: NOAA/NCEP, via the NOAA Open Data Dissemination program on AWS, accessed with [Herbie](https://herbie.readthedocs.io/). Observed snowfall: NOAA/NWS National Operational Hydrologic Remote Sensing Center (NOHRSC), image via the Penn State Department of Meteorology and Atmospheric Science. December 2022 storm details: NWS Cleveland event summary. Website structure adapted from the Meteo 473 MS3 classroom starter.
 
 ## License
 
