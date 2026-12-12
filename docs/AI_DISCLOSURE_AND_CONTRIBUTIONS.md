@@ -10,6 +10,7 @@
   - Ran all website tests and wrote `docs/ACCESSIBILITY_TESTING.md`.
   - Organized the repository through the GitHub web interface: added `scripts/`, `website/`, `docs/`, `notebooks/`, and `.gitignore`; moved the MS1/MS2 notebooks into `notebooks/`; replaced the older root `threat_index.py` with `scripts/threat_index.py`.
   - MS2 sections 1–3 (index design, `calculate_index` function and checks, six multi-panel figures), which the website's index is based on.
+  - Excellence additions: wrote and ran `scripts/extra_maps.py` (three-case comparison maps and Ohio/Pennsylvania statistics, plus the f012–f036 peak-index map), and added four website features: an index-vs-observed comparison with the NOHRSC snowfall map, a Play/Pause button, a "What's driving the index" dropdown of index-plus-inputs panels, and a three-case evaluation section with a results table.
 - **How I tested the parts I worked on:**
   - Confirmed 41 `threat_*.png` files exist (`ls website/images | grep threat | wc -l` → 41).
   - Checked first, middle, and last frames (f000, f120, f240): the page heading matched the init/valid time printed on each map.
@@ -25,6 +26,7 @@
   - Claude's first "What this storm shows" paragraph said the index peaked over northern Ohio and western Pennsylvania. When I checked the actual f018 map, the extreme band was farther south (southern Ohio, Kentucky, West Virginia, central/southern Pennsylvania). Comparing f018 and f024 with the NOHRSC observed snowfall map, we rewrote the paragraph to describe where the index agreed with observations (Pennsylvania, New Jersey, New York City, southern New England) and where it did not (an under-forecast in northeastern Ohio; possible icing or false alarm farther south). I learned that AI-written descriptions of results have to be checked against the real maps and observations.
   - The missing-image test first appeared to fail. Investigating showed it was browser caching, not a code error, which taught me to test in a fresh (Incognito/no-cache) browser.
   - I can explain how the slider position is mapped to the real forecast hour and filename (position 3 → f018 → `threat_018.png`), and how the valid time is calculated from the initialization time.
+  - The December 2022 "high-impact" blizzard scored lower than our primary storm over Ohio/Pennsylvania (average 33.7 vs 67.6). Instead of adjusting the formula to force the expected result, I documented it as a missed threat: the index is driven by falling precipitation, so a flash freeze with strong winds and modest snow stays "moderate." I also checked the comparison maps visually before any website text described them, and when the JupyterHub editor showed an outdated copy of `index.html`, I confirmed the real file with `wc -l` in the terminal instead of saving over it.
 
 **Member 2: Nolan Wallace (GitHub: naw5582)**
 
