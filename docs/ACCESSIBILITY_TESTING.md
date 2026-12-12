@@ -17,6 +17,7 @@
 | Check semantic headings, page title, links, descriptive methods | **Pass.** Browser tab title: "Winter Weather Impact Index (WWII) · METEO 473 Group 8". One `h1`, `h2` section headings, `h3` subheadings. Results, Methods, and About nav links each jump to the correct section. Methods section explains inputs, thresholds, formula, and limitations. | Added a Methods nav link and section. |
 | Play/Pause button and Drivers dropdown work by keyboard | **Pass.** Tab to Play; Enter starts playback (button changes to "⏸ Pause", `aria-pressed="true"`) and Enter again pauses. Playback stops at f240, and any other control pauses it. The "Choose a forecast hour" dropdown has a visible label and changes the figure with the arrow keys. | Added a Play/Pause button and a labeled dropdown for the index-plus-inputs panels. |
 | New comparison images have text alternatives; small figures can be enlarged | **Pass.** Each comparison map, the NOHRSC map, and each panel figure has alt text describing what it shows; selecting any of them opens it full size. Nav links wrap on a phone screen (no sideways scrolling). | Added detailed alt text, full-size links, and a wrapping nav bar. |
+
 **Known limitations:** Testing used Chrome only (not Safari, Firefox, or a screen reader). Map colors are also explained in text (legend list and alt text) so color is not the only cue, but the PNG maps themselves are not readable by screen readers beyond their alt text.
 
 Use W3C WCAG 2.2 to check accessibility; this short test log alone does not certify full compliance.
