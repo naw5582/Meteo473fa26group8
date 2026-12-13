@@ -31,10 +31,15 @@
 **Member 2: Nolan Wallace (GitHub: naw5582)**
 
 - Files, sections and tasks I directly contributed: [to be completed by Nolan]
+- I decided to set up the github for our group along with contributing the fixed threat_index.pny files alomg with MS1-M3 file conteibutions.
 - How I tested the parts I worked on: [to be completed by Nolan]
+- I decided to log out of  this browser and go into an incognito browser instead like you said in class. i then verified WWII outputs across distinct synoptic regimes (blizzard vs. dry/mild cases) to confirm expected scaling between 0 and 100, checked that per-lead PNG outputs rendered cleanly with consistent color bars and file naming for the frontend, and tested threat_index.py offline on my phone and PRIVATE browser without interactive plotting (plt.show()) or live Herbie downloads. Also ran cross-browser and mobile-viewport UI checks on the live PSU web viewer.
 - One specific choice I made and why: [to be completed by Nolan]
+- 
 - AI tools used (or "none"): [to be completed by Nolan]
+- Google Gemini help along with Claude.A.I
 - Example prompts, generated output and where incorporated: [to be completed by Nolan]
+- image help for the pages on the website.
 - Corrections / tests of AI output and what I learned: [to be completed by Nolan]
 
-**Group statement:** The group repository was created by Nolan Wallace, and both members committed through their own GitHub accounts using the web interface (see the commit history). For MS3, Cheyanne Williams generated the forecast-hour maps, customized and tested the website, wrote the testing record, and organized the repository. [Nolan: add your MS3 contributions and how the work was reviewed and integrated.]
+**Group statement:** The group repository was created by Nolan Wallace, and both members committed through their own GitHub accounts using the web interface (see the commit history). For MS3, Cheyanne Williams generated the forecast-hour maps, customized and tested the website, wrote the testing record, and organized the repository. [Nolan:I used Gemini and Claude as a debugging and coding assistant to troubleshoot Python errors, optimize the per-lead PNG export loop, and adapt our notebook analysis into an offline script. All meteorological index thresholds, case-study validations, and final code commits were reviewed and verified by me.]
