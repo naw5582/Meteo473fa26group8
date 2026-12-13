@@ -18,6 +18,13 @@
 | Play/Pause button and Drivers dropdown work by keyboard | **Pass.** Tab to Play; Enter starts playback (button changes to "⏸ Pause", `aria-pressed="true"`) and Enter again pauses. Playback stops at f240, and any other control pauses it. The "Choose a forecast hour" dropdown has a visible label and changes the figure with the arrow keys. | Added a Play/Pause button and a labeled dropdown for the index-plus-inputs panels. |
 | New comparison images have text alternatives; small figures can be enlarged | **Pass.** Each comparison map, the NOHRSC map, and each panel figure has alt text describing what it shows; selecting any of them opens it full size. Nav links wrap on a phone screen (no sideways scrolling). | Added detailed alt text, full-size links, and a wrapping nav bar. |
 
+Nolan :| Firefox | Forecast hour slider, Previous/Next, Play/Pause (`f000`–`f240`) | Pass | All 41 frames scrub and play smoothly; slight color profile variation in Firefox, but maps render accurately. |
+| Firefox | "Choose a forecast hour" selector (`f006`–`f048`) | Pass | Clicking through forecast hours swaps the 5-panel driver figures cleanly in place. |
+| Firefox & Safari | Click map to enlarge & close modal | Pass | Maps pop in and out properly when enlarged and closed. |
+| Firefox | Phone-size window (<480px) | Pass | Layout, slider, buttons, and maps scale cleanly and remain usable at mobile width. 
+
+Nolan: I Only had Firefox for the most part. Couldn't access much safari unless I was on a friend's computer.
+
 **Known limitations:** Testing used Chrome only (not Safari, Firefox, or a screen reader). Map colors are also explained in text (legend list and alt text) so color is not the only cue, but the PNG maps themselves are not readable by screen readers beyond their alt text.
 
 Use W3C WCAG 2.2 to check accessibility; this short test log alone does not certify full compliance.
