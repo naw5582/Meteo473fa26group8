@@ -25,6 +25,7 @@
   - Asked for a step-by-step plan for MS3 and for a script that loads the saved NetCDF, runs our index function at every forecast hour, and saves one map per hour.
   - Gave Claude my nine test results; it wrote them up as `docs/ACCESSIBILITY_TESTING.md`.
   - Claude explained how to run a basic VoiceOver check
+  - In MS2, I also used Claude for help with the index function, normalization and plotting code, and parts of the written explanation in sections 1–3.
 - **Corrections / tests of AI output and what I learned:**
   - Claude's first "What this storm shows" paragraph said the index peaked over northern Ohio and western Pennsylvania. When I checked the actual f018 map, the extreme band was farther south (southern Ohio, Kentucky, West Virginia, central/southern Pennsylvania). Comparing f018 and f024 with the NOHRSC observed snowfall map, we rewrote the paragraph to describe where the index agreed with observations (Pennsylvania, New Jersey, New York City, southern New England) and where it did not (an under-forecast in northeastern Ohio; possible icing or false alarm farther south). I learned that AI-written descriptions of results have to be checked against the real maps and observations.
   - The missing-image test first appeared to fail. Investigating showed it was browser caching, not a code error, which taught me to test in a fresh (Incognito/no-cache) browser.
@@ -33,6 +34,7 @@
   - When I tested the enlarged images, clicking one left the website with no way back. The first fix (opening images in a new tab) still had no visible close button, so I asked for an on-page viewer with a Close button, and tested that it closes three ways before keeping it.
 
 **Member 2: Nolan Wallace (GitHub: naw5582)**
+
 - Files, sections and tasks I directly contributed: I decided to set up the GitHub for our group along with contributing the fixed threat_index.py files along with MS1–MS3 file contributions.
 - How I tested the parts I worked on: I decided to log out of this browser and go into an incognito browser instead like you said in class. I then verified WWII outputs across distinct synoptic regimes (blizzard vs. dry/mild cases) to confirm expected scaling between 0 and 100, checked that per-lead PNG outputs rendered cleanly with consistent color bars and file naming for the frontend, and tested threat_index.py offline on my phone and private browser without interactive plotting (plt.show()) or live Herbie downloads. Also ran cross-browser and mobile-viewport UI checks on the live PSU web viewer.
 - One specific choice I made and why: (not provided)
