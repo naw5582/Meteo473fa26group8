@@ -8,7 +8,7 @@
 
 | Group member | Role and specific contributions |
 |---|---|
-| Cheyanne Williams (cfw5666) | MS2 index design, `calculate_index` function, checks, and multi-panel figures (sections 1–3); MS3 map generation for all 41 forecast hours, website customization (`index.html`, `script.js`), website testing (`docs/ACCESSIBILITY_TESTING.md`), and repository organization |
+| Cheyanne Williams (cfw5666) | MS2 index design, `calculate_index` function, checks, and multi-panel figures (sections 1–3); MS3 map generation for all 41 forecast hours, website customization (`index.html`, `script.js`), excellence additions (index-vs-observed comparison, Play/Pause, index-plus-inputs panels, on-page image viewer, and the three-case comparison with `scripts/extra_maps.py`), website testing in Chrome, Safari, and VoiceOver (`docs/ACCESSIBILITY_TESTING.md`), and repository organization |
 | Nolan Wallace (naw5582) | MS1 Herbie data acquisition and NetCDF export, MS1 maps and observation products; created this repository; earlier version of `threat_index.py` with a reduced wind contribution in dry conditions (in commit history); MS3 Firefox and phone-width testing of the website (`docs/ACCESSIBILITY_TESTING.md`) and review of index outputs across the three cases. |
 
 Full details, including AI use, are in `docs/AI_DISCLOSURE_AND_CONTRIBUTIONS.md`.
