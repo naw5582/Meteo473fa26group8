@@ -18,10 +18,10 @@
 | Play/Pause button and Drivers dropdown work by keyboard | **Pass.** Tab to Play; Enter starts playback (button changes to "⏸ Pause", `aria-pressed="true"`) and Enter again pauses. Playback stops at f240, and any other control pauses it. The "Choose a forecast hour" dropdown has a visible label and changes the figure with the arrow keys. | Added a Play/Pause button and a labeled dropdown for the index-plus-inputs panels. |
 | New comparison images have text alternatives; small figures can be enlarged | **Pass.** Each comparison map, the NOHRSC map, and each panel figure has alt text describing what it shows; selecting any of them opens it full size. Nav links wrap on a phone screen (no sideways scrolling). | Added detailed alt text, full-size links, and a wrapping nav bar. |
 
-Nolan :| Firefox | Forecast hour slider, Previous/Next, Play/Pause (`f000`–`f240`) | Pass | All 41 frames scrub and play smoothly; slight color profile variation in Firefox, but maps render accurately. |
-| Firefox | "Choose a forecast hour" selector (`f006`–`f048`) | Pass | Clicking through forecast hours swaps the 5-panel driver figures cleanly in place. |
-| Firefox & Safari | Click map to enlarge & close modal | Pass | Maps pop in and out properly when enlarged and closed. |
-| Firefox | Phone-size window (<480px) | Pass | Layout, slider, buttons, and maps scale cleanly and remain usable at mobile width. 
+Nolan: | Firefox: slider, Previous/Next, and Play/Pause through all 41 hours (f000–f240) | *Pass (Firefox, tested by Nolan Wallace, [12/10/26]).* All 41 frames load and play in order; colors look slightly different from Chrome. | None needed. |
+| Firefox: “Choose a forecast hour” dropdown (f006–f048) | *Pass (Firefox).* Each of the six 5-panel figures loads when selected. | None needed. |
+| Firefox: enlarge a map and close the pop-up viewer | *Pass (Firefox).* Maps open in the on-page viewer and close with “✕ Close.” Safari was not tested. | None needed. |
+| Firefox: phone-width window (under 480 px) | *Pass (Firefox).* Layout, slider, buttons, and maps scale down and stay usable with no sideways scrolling. | None needed. |
 
 Nolan: I Only had Firefox for the most part. Couldn't access much safari unless I was on a friend's computer.
 
